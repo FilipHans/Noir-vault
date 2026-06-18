@@ -1,0 +1,131 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-display: "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: "Work Sans", ui-sans-serif, system-ui;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-success: var(--success);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/*
+ * Noir & Gold — zero-knowledge vault aesthetic.
+ * All values use oklch. Components must consume tokens, never raw colors.
+ */
+:root {
+  --radius: 0.5rem;
+
+  --background: oklch(0.13 0 0);
+  --foreground: oklch(0.96 0.01 80);
+
+  --card: oklch(0.16 0 0);
+  --card-foreground: oklch(0.96 0.01 80);
+
+  --popover: oklch(0.17 0 0);
+  --popover-foreground: oklch(0.96 0.01 80);
+
+  --primary: oklch(0.78 0.13 82);          /* gold #c9a84c */
+  --primary-foreground: oklch(0.13 0 0);
+
+  --secondary: oklch(0.22 0 0);
+  --secondary-foreground: oklch(0.96 0.01 80);
+
+  --muted: oklch(0.2 0 0);
+  --muted-foreground: oklch(0.62 0.01 80);
+
+  --accent: oklch(0.88 0.11 86);           /* soft gold #f0d78c */
+  --accent-foreground: oklch(0.13 0 0);
+
+  --destructive: oklch(0.62 0.22 25);
+  --destructive-foreground: oklch(0.98 0.01 80);
+
+  --success: oklch(0.7 0.16 150);
+
+  --border: oklch(0.26 0.01 80 / 60%);
+  --input: oklch(0.22 0 0);
+  --ring: oklch(0.78 0.13 82);
+
+  --gold: oklch(0.78 0.13 82);
+  --gold-soft: oklch(0.88 0.11 86);
+
+  --sidebar: oklch(0.1 0 0);
+  --sidebar-foreground: oklch(0.85 0.01 80);
+  --sidebar-primary: oklch(0.78 0.13 82);
+  --sidebar-primary-foreground: oklch(0.13 0 0);
+  --sidebar-accent: oklch(0.18 0 0);
+  --sidebar-accent-foreground: oklch(0.96 0.01 80);
+  --sidebar-border: oklch(0.22 0 0);
+  --sidebar-ring: oklch(0.78 0.13 82);
+
+  --gradient-gold: linear-gradient(135deg, oklch(0.88 0.11 86), oklch(0.7 0.14 78));
+  --gradient-noir: radial-gradient(1200px 600px at 20% -10%, oklch(0.22 0.04 82 / 35%), transparent 60%),
+                   radial-gradient(900px 500px at 90% 110%, oklch(0.22 0.03 82 / 25%), transparent 60%);
+  --shadow-gold: 0 10px 40px -10px oklch(0.78 0.13 82 / 35%);
+  --shadow-noir: 0 20px 60px -20px oklch(0 0 0 / 60%);
+}
+
+.dark { color-scheme: dark; }
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html, body { background-color: var(--color-background); color: var(--color-foreground); }
+  body {
+    font-family: var(--font-sans);
+    background-image: var(--gradient-noir);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, .font-display { font-family: var(--font-display); letter-spacing: -0.02em; }
+  ::selection { background: var(--gold); color: var(--primary-foreground); }
+}
+
+@utility text-gold-gradient {
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility hairline {
+  border-color: oklch(0.78 0.13 82 / 18%);
+}
